@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0f11">
+  <title>FOCUS</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>FOCUS</h1></header>
+  <p id="message" role="status"></p>
+
+  <main>
+    <section id="timer">
+      <p id="mode"></p>
+      <div id="ring"><div id="time">25:00</div></div>
+      <button id="start" class="primary">Start</button>
+      <div class="row">
+        <button id="reset">Reset</button>
+        <button id="skip">Skip</button>
+      </div>
+      <p id="cycle" class="muted"></p>
+    </section>
+
+    <section id="tasks" hidden>
+      <form id="taskForm" class="card">
+        <input id="title" placeholder="New task" maxlength="100" required>
+        <div class="row">
+          <select id="priority" aria-label="Priority">
+            <option value="1">High</option>
+            <option value="2" selected>Medium</option>
+            <option value="3">Low</option>
+          </select>
+          <button class="primary">Add task</button>
+        </div>
+      </form>
+      <label>Day <input type="date" id="day"></label>
+      <p id="counts" class="muted"></p>
+      <ul id="list"></ul>
+    </section>
+
+    <section id="stats" hidden>
+      <div id="tiles"></div>
+      <div class="card">
+        <h2>Last 7 days (minutes)</h2>
+        <div id="chart"></div>
+      </div>
+    </section>
+
+    <section id="settings" hidden>
+      <div class="card">
+        <label>Focus minutes <input type="number" data-key="focus" min="1" max="180"></label>
+        <label>Short break <input type="number" data-key="short" min="1" max="60"></label>
+        <label>Long break <input type="number" data-key="long" min="1" max="90"></label>
+        <label>Daily goal (minutes) <input type="number" data-key="goal" min="1" max="1440"></label>
+        <label>Sound <input type="checkbox" data-key="sound"></label>
+        <label>Notifications <input type="checkbox" data-key="notify"></label>
+        <label>Light theme <input type="checkbox" data-key="light"></label>
+      </div>
+      <button id="wipe">Delete all data</button>
+    </section>
+  </main>
+
+  <nav>
+    <button data-view="timer" class="on">Timer</button>
+    <button data-view="tasks">Tasks</button>
+    <button data-view="stats">Stats</button>
+    <button data-view="settings">Settings</button>
+  </nav>
+  <script src="script.js"></script>
+</body>
+</html>
